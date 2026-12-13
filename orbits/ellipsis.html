@@ -599,7 +599,7 @@ const HTMLPlayback=(function runtime() {
     suspend() { this.epoch++; this.cache.clear(); this.pending.clear(); this.current = -1; this.opacitySurfaces.length = 0; }
   }
   return { settings, clock, adaptive, BufferedPlayer };
-})(),policy=HTMLPlayback.adaptive({"adaptive":true,"bounded":true,"diagnostics":false,"speedMode":"realtime","steadyTravel":"continuous","geometry":"live","geometrySize":256,"geometryPrecision":"exact","geometryTolerance":0.01,"pixelRatio":2,"memory":64},60);
+})(),policy=HTMLPlayback.adaptive({"adaptive":true,"bounded":true,"diagnostics":false,"speedMode":"realtime","steadyTravel":"continuous","geometry":"live","geometrySize":256,"geometryPrecision":"exact","geometryTolerance":0.01,"pixelRatio":2,"memory":512},30);
 const Renderer=((function(){const Renderer=(class MoleculeRenderer {
   // A render-only view: retain authored indices, frames and animation sources.
   // Hidden children never reach drawing/contour work, while unhiding is lossless.
@@ -10380,7 +10380,7 @@ const Triggers=(function makeTriggers() {
 })(),interactions=Triggers?.createRuntime({navigate:(url,newTab)=>newTab?window.open(url,'_blank','noopener,noreferrer'):window.location.assign(url)}),baseRenderer=interactions?new Renderer({getContext:()=>null}):null;
 if(baseRenderer)baseRenderer.steadyTravelMode=renderer.steadyTravelMode;
 interactions?.setPreview(true);
-const playbackClock=HTMLPlayback.clock({...policy.config,fps:60});
+const playbackClock=HTMLPlayback.clock({...policy.config,fps:30});
 let time=0,last=null,interactionNow=0,press=null,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const playback=Geometry?.create({editor:Boolean(interactions),adaptiveWorkers:policy.config.adaptive,diagnostics:false,prepared:preparedGeometry,configuration:{...policy.rendering(state.rendering),scope:'ahead'}});
 
